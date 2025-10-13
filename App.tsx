@@ -23,6 +23,7 @@ import FeedPage from './FeedPage.tsx'; // New: Feed Page
 import { SidebarProvider, PageActionProvider } from './src/contexts/SidebarContext.tsx';
 import { NotificationProvider } from './src/contexts/NotificationContext.tsx';
 import { SettingsProvider } from './src/contexts/SettingsContext.tsx';
+import { GeminiApiKeyProvider } from './src/contexts/GeminiApiKeyContext.tsx';
 import { FacebookPageProvider } from './src/contexts/FacebookPageContext.tsx';
 import { AuthProvider } from './src/contexts/AuthContext.tsx';
 import { ThemeProvider } from './src/contexts/ThemeContext.tsx';
@@ -62,7 +63,8 @@ const App: React.FC = () => {
           <ThemeProvider>
             <SidebarProvider>
               <SettingsProvider>
-                <FacebookPageProvider>
+                <GeminiApiKeyProvider>
+                  <FacebookPageProvider>
                   <HashRouter>
                     <Routes>
                       <Route path="/login" element={<LoginPage />} />
@@ -77,7 +79,8 @@ const App: React.FC = () => {
                       />
                     </Routes>
                   </HashRouter>
-                </FacebookPageProvider>
+                  </FacebookPageProvider>
+                </GeminiApiKeyProvider>
               </SettingsProvider>
             </SidebarProvider>
           </ThemeProvider>
