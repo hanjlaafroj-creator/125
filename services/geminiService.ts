@@ -1,18 +1,21 @@
 import { GoogleGenAI, GenerateContentResponse, GenerateContentParameters, GenerateImagesResponse } from "@google/genai";
-import { 
-    NewsArticleCore, GroundingSource, ContentType, 
-    SelectedLanguageCode, ContentCategoryValue, getLanguageName, 
-    SelectedCountryCode, AiProcessedPrompt, SelectedEmotion, Emotions, 
+import {
+    NewsArticleCore, GroundingSource, ContentType,
+    SelectedLanguageCode, ContentCategoryValue, getLanguageName,
+    SelectedCountryCode, AiProcessedPrompt, SelectedEmotion, Emotions,
     LanguageOptions, ViralRecreationContent,
 } from '../types.ts';
+import { getStoredGeminiApiKey } from '../src/utils/geminiApiKeyStorage.ts';
 
 // Creates a Gemini client instance.
 const getAiClient = (): GoogleGenAI => {
-    // Per coding guidelines, API key must come only from process.env.API_KEY.
-    if (!process.env.API_KEY) {
-        throw new Error("API Key is not configured. Please set the process.env.API_KEY variable.");
+    const apiKey = getStoredGeminiApiKey();
+
+    if (!apiKey) {
+        throw new Error('Gemini API key missing. Add it from Settings → Gemini API.');
     }
-    return new GoogleGenAI({ apiKey: process.env.API_KEY });
+
+    return new GoogleGenAI({ apiKey });
 };
 
 const TEXT_MODEL_NAME = 'gemini-2.5-flash';
