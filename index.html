@@ -1,227 +1,197 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Instagram Video Saver — Glass UI</title>
-<meta name="color-scheme" content="dark light" />
-<style>
-  :root{--bg:#0b0f14;--card:rgba(255,255,255,.08);--muted:#9fb1c1;--text:#eaf2f9;--accent:#00d4ff;--accent-2:#7cffb2;--danger:#ff6b6b;--radius:18px;--blur:14px}
-  @media (prefers-color-scheme: light){:root{--bg:#f3f6fb;--card:rgba(255,255,255,.7);--muted:#4c5b66;--text:#0c1216}}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:
-    radial-gradient(1200px 800px at 10% 10%,rgba(0,212,255,.15),transparent 60%),
-    radial-gradient(1200px 800px at 90% 20%,rgba(124,255,178,.18),transparent 60%),
-    var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;padding:24px}
-  .wrap{width:min(940px,100%)} .card{background:var(--card);backdrop-filter:blur(var(--blur));
-    -webkit-backdrop-filter:blur(var(--blur));border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px}
-  header{display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .title{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
-  .title svg{width:28px;height:28px}
-  .sub{color:var(--muted);margin:8px 0 16px}
-  .row{display:flex;gap:10px;flex-wrap:wrap}
-  input[type=url],input[type=text]{width:100%;padding:14px 46px 14px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.2);color:var(--text);font-size:15px}
-  input::placeholder{color:rgba(255,255,255,.55)}
-  .btn{border:none;border-radius:14px;padding:12px 16px;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#001018;font-weight:800}
-  .btn.secondary{background:rgba(255,255,255,.08);color:var(--text);border:1px solid rgba(255,255,255,.16)}
-  .btn.danger{background:rgba(255,107,107,.16);color:#ffdede;border:1px solid rgba(255,107,107,.35)}
-  .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-top:18px}
-  @media(max-width:880px){.grid{grid-template-columns:1fr}}
-  .panel{background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px}
-  .error,.ok,.notice{padding:10px 12px;border-radius:12px;margin:8px 0;border:1px solid;font-size:.92rem}
-  .error{color:#ffdede;background:rgba(255,107,107,.12);border-color:rgba(255,107,107,.35)}
-  .ok{color:#002e18;background:rgba(124,255,178,.75);border-color:rgba(124,255,178,.9)}
-  .notice{color:#00202a;background:rgba(0,212,255,.55);border-color:rgba(0,212,255,.75)}
-  .result video{width:100%;max-height:460px;border-radius:12px;background:#000}
-  .loading{display:inline-flex;gap:10px;align-items:center}
-  .spinner{width:16px;height:16px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:var(--accent);animation:spin 1s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  footer{margin-top:10px;color:var(--muted);font-size:.82rem}
-</style>
-</head>
-<body>
-<div class="wrap"><div class="card">
-  <header>
-    <div class="title">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="3" width="20" height="14" rx="3"></rect><path d="M8 21h8M12 17v4"></path>
-      </svg>
-      <span>Instagram Video Saver</span>
-    </div>
-  </header>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hanjla Harry Content Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Alegreya:wght@700;800&family=Alegreya+Sans+SC:wght@400;500;700&family=Amaranth:wght@400;700&family=Boogaloo&family=Khand:wght@300;400;500;600;700&family=Rozha+One&family=Teko:wght@400;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;500;700&family=Lato:wght@300;400;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif; /* Default, will be overridden by theme */
+      transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out, font-family 0.3s ease-in-out;
+    }
 
-  <p class="sub">Paste any <b>public</b> post/reel URL. We fetch via your Worker and extract <code>og:video*</code> or deep JSON fields.</p>
+    /* Dark mode styles */
+    .dark .card-container { background-color: #1f2937; /* bg-gray-800 */ }
+    .card-container { background-color: #ffffff; }
+    .dark .card-container .bg-gray-50 { background-color: #374151; /* bg-gray-700 */ }
 
-  <div class="row">
-    <input id="urlInput" type="url" placeholder="https://www.instagram.com/reel/…" />
-    <button id="pasteBtn" class="btn secondary">Paste</button>
-    <button id="goBtn" class="btn">Get Video</button>
-    <button id="clearBtn" class="btn secondary">Clear</button>
-  </div>
+    .dark input[type="text"],
+    .dark input[type="password"],
+    .dark input[type="number"],
+    .dark input[type="color"],
+    .dark input[type="date"],
+    .dark input[type="time"],
+    .dark select,
+    .dark textarea {
+      background-color: #374151; /* bg-gray-700 */
+      color: #d1d5db; /* text-gray-300 */
+      border-color: #4b5563; /* border-gray-600 */
+    }
+    .dark input::placeholder,
+    .dark textarea::placeholder {
+      color: #9ca3af; /* placeholder-gray-400 */
+    }
+    .dark select option {
+        background-color: #374151;
+        color: #d1d5db;
+    }
 
-  <div id="protoWarn" class="notice" style="display:none;margin-top:10px">You opened this via <code>file://</code>. Some devices block requests from local files—prefer a local HTTP server.</div>
+    /* Custom WebKit scrollbar styles (can be overridden by Tailwind utilities if plugin is used) */
+    /* For Webkit browsers */
+    .scrollbar-thin::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-track {
+        @apply bg-gray-100 dark:bg-gray-800 rounded-lg;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+        @apply bg-gray-400 dark:bg-gray-600 rounded-lg;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+        @apply bg-gray-500 dark:bg-gray-500;
+    }
 
-  <div class="grid">
-    <section class="panel">
-      <h3>Result</h3>
-      <div id="status"></div>
-      <div id="mediaArea" class="result"></div>
-      <div class="row" id="actions" style="display:none;margin-top:8px">
-        <input id="nameInput" type="text" placeholder="File name (optional).mp4" />
-        <a id="openLink" class="btn secondary" target="_blank" rel="noopener">Open Direct URL</a>
-        <a id="saveLink" class="btn">Download MP4</a>
-        <button id="copyUrlBtn" class="btn secondary">Copy URL</button>
-      </div>
-    </section>
+    /* For Firefox (partial support, requires enabling in about:config) */
+    .scrollbar-thin {
+        scrollbar-width: thin;
+        scrollbar-color: theme('colors.gray.400') theme('colors.gray.100'); /* thumb track */
+    }
+    .dark .scrollbar-thin {
+         scrollbar-color: theme('colors.gray.600') theme('colors.gray.800'); /* thumb track */
+    }
 
-    <aside class="panel">
-      <h3>Diagnostics</h3>
-      <div id="notes" class="notice" style="display:none"></div>
-      <div id="errors" class="error" style="display:none"></div>
-    </aside>
-  </div>
+    /* CSS Variables for theming */
+    :root {
+      --app-primary-color: #009dff; /* New default blue */
+      --app-primary-color-hover: #007ecc; /* Darker blue for hover */
+      --app-primary-color-text: #ffffff; /* White text for contrast */
+      --app-font-family: 'Inter', sans-serif;
+    }
+    body, #root {
+        font-family: var(--app-font-family);
+        background: var(--app-bg, #F3F4F6); /* Default light gray */
+        color: var(--app-text-color, #1F2937); /* Default dark gray */
+    }
+    .dark body, .dark #root {
+        --app-bg: #111827; /* Dark mode bg */
+        --app-text-color: #F9FAFB; /* Dark mode text */
+    }
+    .text-primary { color: var(--app-primary-color); }
+    .bg-primary { background-color: var(--app-primary-color); }
+    .text-primary-text { color: var(--app-primary-color-text); }
+    .hover\:bg-primary-hover:hover { background-color: var(--app-primary-color-hover); }
+    .focus\:ring-primary:focus {
+        --tw-ring-color: var(--app-primary-color);
+    }
+    .rounded.text-primary {
+        color: var(--app-primary-color);
+    }
+     .border-primary { border-color: var(--app-primary-color); }
 
-  <footer>Some reels expose HLS (<code>.m3u8</code>) only. Ensure the post is <b>public</b>; private/age-gated content won’t return a direct MP4.</footer>
-</div></div>
+    /* For toast notifications */
+    .toast-in {
+      animation: slide-in-right 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+    }
+    .toast-out {
+      animation: slide-out-right 0.5s cubic-bezier(0.550, 0.085, 0.680, 0.530) both;
+    }
+    @keyframes slide-in-right {
+      0% { transform: translateX(100px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slide-out-right {
+      0% { transform: translateX(0); opacity: 1; }
+      100% { transform: translateX(100px); opacity: 0; }
+    }
 
-<script>
-(()=>{
-  const PROXY_BASE = "https://floral-mud-a23f.harryhanjla81.workers.dev/";
-
-  const $ = id => document.getElementById(id);
-  const input = $('urlInput'), status = $('status'), media = $('mediaArea');
-  const actions = $('actions'), openLink = $('openLink'), saveLink = $('saveLink'), copyBtn = $('copyUrlBtn'), nameInput = $('nameInput');
-  const errors = $('errors'), notes = $('notes');
-
-  if(location.protocol==='file:') $('protoWarn').style.display='block';
-
-  const loading = msg => status.innerHTML = <span class="loading"><span class="spinner"></span>${msg||'Fetching…'}</span>;
-  const ok = msg => status.innerHTML = <div class="ok">${msg}</div>;
-  const setErr = msg => { errors.style.display='block'; errors.textContent=msg; };
-  const clrErr = () => { errors.style.display='none'; errors.textContent=''; };
-  const setNote = msg => { notes.style.display='block'; notes.textContent=msg; };
-  const clrNote = () => { notes.style.display='none'; notes.textContent=''; };
-
-  $('pasteBtn').onclick = async ()=>{ try{ input.value = (await navigator.clipboard.readText()) || input.value; }catch{} };
-  $('clearBtn').onclick = ()=>{ input.value=''; media.innerHTML=''; actions.style.display='none'; status.innerHTML=''; clrErr(); clrNote(); };
-  $('goBtn').onclick = run;
-  input.addEventListener('keydown', e=>{ if(e.key==='Enter') run(); });
-
-  copyBtn.onclick = async ()=>{
-    try{ await navigator.clipboard.writeText(openLink.href); ok('URL copied'); setTimeout(()=>status.innerHTML='',1200); }
-    catch{ setErr('Copy failed. Long-press the link to copy.'); }
-  };
-  nameInput.oninput = ()=>{ saveLink.download = (nameInput.value || 'instagram_video.mp4').replace(/[\\/:*?"<>|]+/g,'_'); };
-
-  function isIg(u){
-    try{ const x = new URL(u);
-      // Normalize: remove tracking params
-      x.search = ""; 
-      return /(^|\.)instagram\.com$/i.test(x.hostname) && /(reel|p|tv)\//.test(x.pathname);
-    }catch{ return false; }
-  }
-
-  async function run(){
-    clrErr(); clrNote(); status.innerHTML=''; media.innerHTML=''; actions.style.display='none';
-    const u = input.value.trim();
-    if(!isIg(u)){ setErr('Enter a valid Instagram reel/post URL.'); return; }
-
-    loading('Fetching via Cloudflare Worker…');
-    try{
-      const res = await fetch(${PROXY_BASE}?url=${encodeURIComponent(u)}, { cache: 'no-store' });
-      if(!res.ok) throw new Error('Proxy fetch failed: '+res.status);
-      const html = await res.text();
-
-      // Quick check for login wall
-      if (/id="loginForm"|name="username"|>Log in<|>Sign up</i.test(html)) {
-        setNote('Instagram returned a login wall. Retrying sometimes helps; otherwise this post may be restricted in your region or not publicly visible.');
+    @keyframes ring {
+      0%, 100% { transform: rotate(0); }
+      10%, 30%, 50%, 70%, 90% { transform: rotate(-10deg); }
+      20%, 40%, 60%, 80% { transform: rotate(10deg); }
+    }
+    .animate-ring {
+      animation: ring 1s ease-in-out;
+    }
+    
+    @keyframes unfurl {
+      0% {
+        transform: scaleY(0) scaleX(0);
+        opacity: 0;
       }
-
-      const videoUrl = extractBestVideoUrl(html);
-      if(!videoUrl){ setErr('No direct video found. The post might be private or IG hid the fields. Try another public reel/post.'); return; }
-
-      openLink.href = videoUrl;
-      saveLink.href = videoUrl;
-      saveLink.download = (nameInput.value || 'instagram_video.mp4').replace(/[\\/:*?"<>|]+/g,'_');
-      actions.style.display = 'flex';
-
-      if (videoUrl.endsWith('.mp4')) {
-        const v = document.createElement('video');
-        v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.src = videoUrl;
-        media.appendChild(v);
-        setNote('Direct MP4 detected. Preview above or download.');
-      } else if (videoUrl.includes('.m3u8')) {
-        setNote('HLS (.m3u8) stream detected. Use a converter if you need MP4.');
-      } else {
-        setNote('Non-MP4 URL. Try opening it; if it plays, you can record/convert.');
+      100% {
+        transform: scaleY(1) scaleX(1);
+        opacity: 1;
       }
-      ok('Ready.');
-    }catch(e){
-      setErr(e.message + ' — Check that your Worker URL is reachable.');
     }
-  }
-
-  function unescapeJsonStr(s){
-    // turn \" and \uXXXX into actual characters
-    try { return JSON.parse('"'+s.replace(/"/g,'\\"')+'"'); } catch { return s; }
-  }
-
-  function pickHighestQualityFromVideoVersions(jsonText){
-    // video_versions:[{url, width, height, type}, ...]
-    let best = "";
-    let bestPixels = 0;
-    const re = /"video_versions"\s*:\s*\[\s*({[\s\S]?})\s\]/g; // grab content inside the array (first match good enough)
-    const m = re.exec(jsonText);
-    if(!m) return "";
-    // Extract all {"url":"...","width":...,"height":...}
-    const itemRe = /{[^}]?"url"\s:\s*"([^"]+)"[^}]?(?:"width"\s:\s*(\d+))?[^}]?(?:"height"\s:\s*(\d+))?[^}]*}/g;
-    let it;
-    while ((it = itemRe.exec(m[0]))){
-      const url = unescapeJsonStr(it[1]);
-      const w = parseInt(it[2]||"0",10);
-      const h = parseInt(it[3]||"0",10);
-      const pixels = (w*h)||0;
-      if (url && pixels >= bestPixels) { best = url; bestPixels = pixels; }
-      if (url && !best) best = url; // fallback
+    
+    @keyframes fade-in {
+        0% { opacity: 0; }
+        100% { opacity: 1; }
     }
-    return best;
-  }
-
-  function extractBestVideoUrl(html){
-    // 1) Meta tags
-    try{
-      const d = new DOMParser().parseFromString(html, 'text/html');
-      const m =
-        d.querySelector('meta[property="og:video:secure_url"]') ||
-        d.querySelector('meta[property="og:video:url"]') ||
-        d.querySelector('meta[property="og:video"]');
-      if (m?.content) return m.content.trim();
-    }catch{}
-
-    // 2) Plain keys (common in JSON blobs)
-    const simpleKeys = [
-      /"video_url"\s*:\s*"([^"]+)"/i,
-      /"playback_url"\s*:\s*"([^"]+)"/i,
-      /"fallback_url"\s*:\s*"([^"]+)"/i,
-      /"contentUrl"\s*:\s*"([^"]+)"/i
-    ];
-    for (const rx of simpleKeys){
-      const m = rx.exec(html);
-      if (m && m[1]) return unescapeJsonStr(m[1]);
+    
+    /* Water Drop Loader Animation */
+    @keyframes water-drop-pulse {
+      0%, 100% {
+        transform: scale(0.5);
+        opacity: 0.5;
+      }
+      50% {
+        transform: scale(1);
+        opacity: 1;
+      }
     }
 
-    // 3) Full video_versions array (prefer highest resolution)
-    const fromVersions = pickHighestQualityFromVideoVersions(html);
-    if (fromVersions) return fromVersions;
+    /* Welcome Text Animation */
+    @keyframes text-glow {
+      0%, 100% {
+        text-shadow: 0 0 10px rgba(59, 130, 246, 0.5), 0 0 20px rgba(59, 130, 246, 0.3);
+      }
+      50% {
+        text-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 0 0 30px rgba(59, 130, 246, 0.5);
+      }
+    }
 
-    // 4) Last-chance regex for meta
-    const r = /<meta[^>]+property=["']og:video(?::(?:secure_url|url))?["'][^>]+content=["']([^"']+)["']/i.exec(html);
-    if (r?.[1]) return r[1].trim();
+    .animation-delay-200 { animation-delay: 200ms; }
+    .animation-delay-400 { animation-delay: 400ms; }
 
-    return "";
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.1",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.20.0",
+    "puppeteer": "https://aistudiocdn.com/puppeteer@^24.22.0",
+    "html2canvas": "https://aistudiocdn.com/html2canvas@^1.4.1",
+    "cors": "https://aistudiocdn.com/cors@^2.8.5",
+    "jszip": "https://aistudiocdn.com/jszip@^3.10.1",
+    "express": "https://aistudiocdn.com/express@^5.1.0",
+    "face-api.js": "https://aistudiocdn.com/face-api.js@^0.22.2",
+    "puppeteer-extra": "https://aistudiocdn.com/puppeteer-extra@^3.3.6",
+    "puppeteer-extra-plugin-stealth": "https://aistudiocdn.com/puppeteer-extra-plugin-stealth@^2.11.2",
+    "totp-generator": "https://aistudiocdn.com/totp-generator@^2.0.0"
   }
-
-})();
+}
 </script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-gray-100 dark:bg-gray-900">
+  <div id="root"></div>
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+  <script type="module" src="./index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
 </body>
 </html>
